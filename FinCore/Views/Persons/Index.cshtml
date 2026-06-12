@@ -1,0 +1,253 @@
+﻿@using FinCore.Constants
+@using FinCore.ViewModels
+@model PersonsAccountsViewModel
+
+@{
+    ViewData["Title"] = "Persons List";
+
+    var errorMessage = TempData[TempDataConstants.ErrorMessage];
+    var successMessage = TempData[TempDataConstants.SuccessMessage];
+}
+
+<div id="alert-data"
+    data-error= "@errorMessage"
+     data-success="@successMessage">
+    
+</div>
+
+<div class="p-4 rounded shadow-sm bg-soft-blue border-thick-left">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        
+        <h2 class="text-center display-6 fw-bold" style="color: #003D5B;">Persons List</h2>
+
+        <!-- Button trigger modal -->
+        <button type="button" class="btn text-white btn btn-success" data-bs-toggle="modal" data-bs-target="#CreatePersonModal">
+            <i class="bi bi-person-add"></i> New Person
+        </button>
+       
+        <!-- Modal -->
+        <div class="modal fade" id="CreatePersonModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="CreatePersonModal" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form id="createPersonForm" asp-action="Create" asp-controller="Persons" method="post">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="CreatePersonModal">Create New Person</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    
+                    <div class="modal-body">
+                        <div class ="">
+                          <div class="p-4 rounded shadow-sm" style="background-color: #e8f9fd; border-left: 6px solid #ff1e00;">
+
+                            <div class="mb-3">
+                                <label class="fw-bold">Name</label>
+                                <input name="name" class="form-control" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">Surname</label>
+                                <input name="surname" class="form-control" required/>
+                               
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">ID Number:</label>
+                                <input name="id_number" class="form-control" 
+                                pattern="\d{13}"
+                                title="ID Number must be 13 digits" required/>
+                                
+                            </div>
+
+                            <br />
+
+                        </form>
+                       </div>
+                    </div>
+                  
+                    <div class="modal-footer">
+                        
+                        <button type="submit" class="btn text-white btn btn-success" ><i class="bi bi-floppy"></i> Save</button>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        
+    <div class="table-responsive bg-white p-3 rounded shadow-sm">
+        <table class="table table-hover" id="Persons">
+            <thead style ="text-align-last: left;">
+                <tr>
+                    <th>Person Code</th>
+                    <th>Name</th>
+                    <th>Surname</th>
+                    <th>ID Number</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody style="text-align-last: start;">
+                 
+
+                @if (Model?.Persons.Any() == true)
+                @foreach (var person in Model.Persons)
+                {
+                    <tr>
+                        <td class="fw-bold">@person.code</td>
+                        <td>@person.name</td>
+                        <td>@person.surname</td>
+                        <td>@person.id_number</td>
+
+                        <td class="text-end">
+
+                                <a asp-controller="Persons" asp-action="Details" asp-route-code="@person.code" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+
+                                <!-- Button trigger modal -->
+                                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#editPersoneModal-@person.code">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+
+                                <!--Edit Modal -->
+                                    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="editPersoneModal-@person.code" tabindex="-1" aria-labelledby="editPersoneModal" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <form id="editPersonform-@person.code" asp-action="Edit" method="post">
+                                                @Html.AntiForgeryToken()
+                                            <div class="modal-header">
+                                                
+                                                <h5 class="modal-title" id="editPersoneModal">Edit Person @person.name</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+
+                                            <div class="modal-body">
+                                                
+                                            <div class="">
+                                                <label class="fw-bold">Name</label>
+                                                <input name="name" class="form-control" value="@person.name" required />
+                                                
+                                            </div>
+
+                                            <div class="">
+                                                <label class="fw-bold">Surname</label>
+                                                <input name="surname" class="form-control" value="@person.surname" required/>
+                                                
+                                            </div>
+
+                                            <div class="">
+                                                <label class="fw-bold">ID Number:</label>
+                                                <input name="id_number" class="form-control" value="@person.id_number" required/>
+                                                
+                                            </div>
+            
+                                            <input type="hidden" name="code" value="@person.code"/>
+                                            
+
+                                            </div>
+                                            <div class="modal-footer">
+                                                
+                                                <button type="submit" class="btn btn-success"><i class="bi bi-floppy"></i> Save changes</button>
+                                            </div>
+                                                </form>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                                    
+                                
+                                <!-- Button trigger modal -->
+                                <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deletePersonModal-@person.code">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+
+                                <!-- Modal -->
+                                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="deletePersonModal-@person.code" tabindex="-1" aria-labelledby="deletePersonModal" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <form id="deletePersonform-@person.code" asp-action="Delete" method="post">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="deletePersonModal">Delete Person</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                
+                                                    <div class="p-4 rounded shadow-sm mb-4" style="background-color: #e8f9fd; border-left: 6px solid #dc3545;">
+
+                                                        <h2 class="fw-bold text-danger">Delete Person</h2>
+                                                        <p class="mb-0">Are you sure you want to delete this person?</p>
+                                                    </div>
+
+                                                    <div class="bg-white p-3 rounded shadow-sm border mb-4">
+
+                                                        <table class="table table-bordered">
+                                                            <tr>
+                                                                <th class="bg-light" style="width: 30%;">Name</th>
+                                                                <td>@person.name</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th class="bg-light">Surname</th>
+                                                                <td>@person.surname</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <th class="bg-light">ID Number</th>
+                                                                <td>@person.id_number</td>
+                                                            </tr>
+                                                        </table>
+                                                    </div>
+
+                                                    <input type="hidden" name="code" value="@person.code" />
+
+
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                <button type="submit" class="btn btn-danger">Delete Person</button>
+                                            </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+
+                        </td>
+                    </tr>
+                
+                }
+            </tbody>
+        </table>
+    </div>
+
+
+@section Scripts {
+    <script>
+            $(document).ready( function () {
+                $('#Persons').DataTable({
+                    "order": [[0, "desc"]]
+                });
+        });
+   
+    </script>
+        <script>
+
+            function displayAlert(){
+                Swal.fire('Created', 'Your record has been created successfull', 'success');
+            }
+
+            </script>
+
+            <script>
+            function displayEditAlert(){
+                Swal.fire('Updated', 'Changes have been saved successfully', 'success');
+            }
+        </script>
+
+        <script>
+            function deleteAlert()
+            {
+        Swal.fire({
+        title: "Deleted",
+        text: "Record has been deleted!",
+        icon: "success"
+        });
+        }
+            </script>
+}

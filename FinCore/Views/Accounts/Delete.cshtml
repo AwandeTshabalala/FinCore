@@ -1,0 +1,41 @@
+﻿@* @model FinCore.Models.Accounts
+@{
+    ViewData["Title"] = "Delete Account";
+}
+
+<div class="p-4 rounded shadow-sm mb-4" style="background-color: #e8f9fd; border-left: 6px solid #dc3545;">
+   
+    <h2 class="fw-bold text-danger">Delete Account</h2>
+    <p class="mb-0">Are you sure you want to delete this account?</p>
+  
+</div>
+
+<div class="bg-white p-3 rounded shadow-sm border mb-4">
+   
+    <table class="table table-bordered">
+        <tr>
+            <th class="bg-light">Account Number</th>
+            <td class="fw-bold">@Model.account_number</td>
+        </tr>
+       
+        <tr>
+            <th class="bg-light">Current Balance</th>
+            <td class="fw-bold">
+                @Model.outstanding_balance.ToString("C")
+            </td>
+      
+        </tr>
+    </table>
+</div>
+
+<form asp-action="Delete" method="post">
+    
+    <input type="hidden" asp-for="code" />
+    
+    <button type="submit" class="btn btn-danger px-4 shadow-sm" style="border-radius: 50px;">
+        Delete
+    </button>
+    <a asp-action="Details" asp-controller="Persons" asp-route-code="@Model.person_code" class="btn btn-secondary px-4 shadow-sm" style="border-radius: 50px;">
+        Cancel
+    </a>
+</form> *@

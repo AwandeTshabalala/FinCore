@@ -1,0 +1,50 @@
+﻿@model FinCore.Models.Accounts
+@{
+    ViewData["Title"] = "Create New Account";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<h2 class=" mb-4" style="color: #ff1e00;">Open Account for @Model.code</h2>
+
+<div class="row">
+    <div class="col-lg-6 p-4 rounded shadow-sm" style="background-color: #e8f9fd; border-left: 6px solid #ff1e00;">
+        
+        <form asp-action="Create" method="post">
+            
+            <input type="hidden" name="person_code" value="@Model.person_code" />
+
+            <div class="mb-3">
+                <label class="fw-bold">Account Number</label>
+                <input type="hidden" class="form-control" placeholder="" />
+                
+            </div>
+
+            <div class="mb-4">
+
+                <label class="fw-bold">Initial Balance</label>
+
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">R</span>
+                    <input asp-for="outstanding_balance" class="form-control border-start-0" value="0" type="number" step="0.01" />
+                </div>
+
+                <span asp-validation-for="outstanding_balance" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex align-items-center">
+                <button type="submit" class="btn text-white btn btn-success">
+                  Save
+                </button>
+                
+                <a asp-controller="Persons" asp-action="Details" asp-route-code="@Model.person_code" class="btn text-white btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+

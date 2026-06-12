@@ -1,0 +1,100 @@
+﻿@*  @model FinCore.Models.Persons
+@{
+    ViewData["Title"] = "Add New Person";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+ *@
+@* <h1 class="fw-bold mb-4 text-center" style="color: #ff1e00;">Add New Person</h1>
+
+<div class="row">
+    <div class="col-lg-8 p-4 rounded shadow-sm" style="background-color: #e8f9fd; border-left: 6px solid #ff1e00;">
+        
+        <form method="post" asp-action="Create">
+
+            <div class="mb-3">
+                <label class="fw-bold">Name</label>
+                <input asp-for="name" class="form-control" />
+                <span asp-validation-for="name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="fw-bold">Surname</label>
+                <input asp-for="surname" class="form-control" />
+                <span asp-validation-for="surname" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="fw-bold">ID Number:</label>
+                <input asp-for="id_number" class="form-control" />
+                <span asp-validation-for="id_number" class="text-danger"></span>
+            </div>
+
+            <br />
+            <button type="submit" class="btn text-white btn btn-success px-4" style="border-radius: 50px;">
+                Save
+            </button>
+        </form>
+    </div>
+</div>  *@
+
+
+<!-- Button trigger modal -->
+@* <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+    Add New Person *@
+@* </button> *@
+
+<!-- Modal -->
+@* <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModal">Add New Persons</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+            <form method="post" asp-action="Create">
+
+            <div class="mb-3">
+                <label class="fw-bold">Name</label>
+                <input asp-for="name" class="form-control" />
+                <span asp-validation-for="name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="fw-bold">Surname</label>
+                <input asp-for="surname" class="form-control" />
+                <span asp-validation-for="surname" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="fw-bold">ID Number:</label>
+                <input asp-for="id_number" class="form-control" />
+                <span asp-validation-for="id_number" class="text-danger"></span>
+            </div>
+
+            <br /> *@
+           @*  <button type="submit" class="btn text-white btn btn-success px-4" style="border-radius: 50px;">
+                Save
+            </button> *@
+
+                @* </form>
+
+
+
+                ...
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div> *@

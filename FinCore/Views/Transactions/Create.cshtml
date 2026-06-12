@@ -1,0 +1,84 @@
+﻿@using FinCore.ViewModels
+@* @ model Transactions *@ 
+
+@model TransactionsViewModel
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<h2 class="fw-bold mb-4" style="color: #ff1e00;">New Transaction</h2>
+
+<div class="p-4 rounded shadow-sm" style="background-color: #e8f9fd; border-left: 6px solid #ff1e00;">
+    
+    <form asp-action="Create" method="post">
+        
+
+        <input type="hidden" asp-for="account_code" />
+
+        <div class="mb-3">
+            <label class="fw-bold">Description</label>
+            <input asp-for="description" class="form-control" />
+            <span asp-validation-for="description" class="text-danger"></span>
+        </div>
+
+        @* <div class="mb-3">
+            <label class="fw-bold">Transaction type</label>
+
+            <input type="radio" id="debit" name="debit" value="debit">
+            <label for="Debit">Debit</label><br>
+
+            <input type="radio" id="" name="" value="credit">
+            <label for="Credit">Credit</label><br>
+        
+        </div> *@
+@* 
+        <div>
+            <label>
+                <input type="radio" asp-for="transaction_type" value="Credit"> Credit
+            </label>
+            <label>
+                <input type="radio" asp-for="transaction_type" value="Debit"> Debit
+            </label>
+                </div> *@
+
+                <div style="align-content: center">
+                    <label class="fw-bold">Transaction type:</label>
+
+                   </br> 
+                 <input type="radio" asp-for="transaction_type" value="Credit" /> 
+                 <label for="Credit" class="fw-semibold">Credit</label>
+                    </br>   
+                        
+                 <input type="radio" asp-for="transaction_type" value="Debit" /> 
+                <label for="Debit" class="fw-semibold">Debit</label>
+                    
+                </div>
+
+       
+
+        <div class="mb-3">
+            <label class="fw-bold">Amount (Debit/Credit)</label>
+            <input asp-for="amount" class="form-control" type="number" step="0.01" />
+        
+        </div>
+
+       
+
+       @*  <div class="mb-4">
+            <label class="fw-bold">Capture Date</label>
+            <input asp-for="transaction_date" class="form-control"
+              value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm:T")" readonly />
+        </div> *@
+
+        <div class="mt-4">
+            <button type="submit" class="btn text-white btn btn-success px-4" style="border-radius: 50px;">
+                Save Transaction
+            </button>
+            <a asp-controller="Transactions" asp-action="Details" asp-route-code="@Model.account_code" class="btn btn-secondary px-4" style="border-radius: 50px;">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>

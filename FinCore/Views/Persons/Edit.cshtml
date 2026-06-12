@@ -1,0 +1,47 @@
+﻿@model Persons
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<h1 class="fw-bold mb-4" style="color: #ff1e00;">Edit Your Info</h1>
+
+<div class="row">
+    <div class="col-lg-8 p-4 rounded shadow-sm" style="background-color: #e8f9fd; border-left: 6px solid #ff1e00;">
+        
+        <form asp-controller="Persons" asp-action="Edit" method="post" id="Edit">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label class="fw-bold">Name</label>
+                <input asp-for="name" class="form-control" />
+                <span asp-validation-for="name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="fw-bold">Surname</label>
+                <input asp-for="surname" class="form-control" />
+                <span asp-validation-for="surname" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="fw-bold">ID Number:</label>
+                <input asp-for="id_number" class="form-control" />
+                <span asp-validation-for="id_number" class="text-danger"></span>
+            </div>
+            
+            <input type="hidden" asp-for="code" />
+
+            <div class="mt-4">
+                <button type="submit" class="btn text-white btn btn-success px-4 shadow-sm" style="border-radius: 50px;">
+                    Save Changes
+                </button>
+                <a asp-action="Index" class="btn btn-secondary px-4 shadow-sm" style="border-radius: 50px;">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+    
